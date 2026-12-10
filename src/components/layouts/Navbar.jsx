@@ -1,0 +1,119 @@
+import { useEffect, useState } from 'react'
+
+const links = [
+  { label: 'Overview', href: '/' },
+  { label: 'Leadership', href: '#' },
+  { label: 'Strategic Review', href: '#' },
+  { label: 'Business Review', href: '#' },
+  { label: 'Sustainability Review', href: '/about' },
+  { label: 'Financial Statements', href: '#' },
+]
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+
+useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  return (
+    <>
+      <header className="sticky top-0 z-70 flex h-114 w-full items-center justify-between gap-12 rounded-b-small bg-nav-bg px-16 sm:px-24 md:px-32 xl:px-112">
+        {/* زر اللغة العربية */}
+        <a
+          href="#"
+          lang="ar"
+          className="flex shrink-0 items-center gap-4 text-sm font-light text-black sm:text-lg"
+        >
+          <span className="whitespace-nowrap">العربية</span>
+          <img
+            src="/icones/transulate.svg"
+            alt=""
+            className="h-32 w-36 object-contain sm:h-45 sm:w-51"
+          />
+        </a>
+
+        {/* الشعار */}
+        <a href="/" className="flex min-w-0 shrink-0 items-center justify-center">
+          <img
+            src="/icones/logo.svg"
+            alt="The Saudi Investment Bank"
+            className="h-36 w-auto object-contain sm:h-44 md:h-56"
+          />
+        </a>
+
+        {/* زر القائمة */}
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+          className="flex shrink-0 cursor-pointer items-center justify-end gap-6 font-light text-saib-cool-gray focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saib-cool-gray"
+        >
+          {open ? (
+            <img src="/icones/close.svg" alt="" className="size-24" />
+          ) : (
+            <span className="flex items-center gap-6 sm:gap-8">
+              <img
+                src="/icones/table_menu.svg"
+                alt=""
+                className="size-24 -rotate-180 object-contain sm:size-35"
+              />
+              <span className="inline-flex h-24 items-center justify-center whitespace-nowrap text-center text-sm font-light lh-120 text-saib-cool-gray sm:w-55 sm:text-lg">
+                Menu
+              </span>
+            </span>
+          )}
+        </button>
+      </header>
+
+
+
+<nav
+        id="site-menu"
+        aria-label="Main"
+        className={`fixed inset-x-0 top-114 bottom-0 z-60 overflow-y-auto overscroll-contain bg-nav-bg pb-24
+          transition-[translate,visibility] duration-1000 ease-[cubic-bezier(0.42,0,0.58,1)]
+          motion-reduce:transition-none
+          ${open ? 'visible translate-x-0' : 'invisible translate-x-full rtl:-translate-x-full'}`}
+      >
+        <ul className="mt-[clamp(1rem,14.44dvh,9.75rem)] flex flex-col gap-[clamp(0.25rem,2.22dvh,1.5rem)] ps-16 md:ps-32 xl:ps-136">
+          {links.map(({ label, href }) => (
+            <li key={label}>
+              <a
+                href={href}
+                onClick={() => setOpen(false)}
+                className="inline-block rounded-normal border border-transparent px-24 py-[clamp(0.5rem,1.48dvh,1rem)]
+                  text-2xl font-light text-saib-text-gray
+                  transition-colors duration-300 ease-in-out
+                  hover:border-saib-yellow hover:text-black
+                  focus-visible:border-saib-yellow focus-visible:text-black focus-visible:outline-none"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 bottom-0 -z-10 overflow-x-clip overflow-hidden">
+          <img
+            src="/icones/Vector1.svg"
+            alt=""
+            aria-hidden="true"
+            className="absolute top-[clamp(14rem,23.9583vw,28.75rem)] end-[clamp(15.5rem,27.2396vw,32.6875rem)] translate-x-1/2 h-auto w-[clamp(22rem,73.125vw,87.65rem)] max-w-none object-contain animate-figma-rise motion-reduce:animate-none"
+          />
+        </div>
+        </ul>
+      </nav>
+    </>
+  )
+}

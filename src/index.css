@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* ===== الخط ===== */
+@font-face {
+  font-family: 'Co Text Trial';
+  src: url('/fonts/Co Text Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Co Text Trial';
+  src: url('/fonts/Co Text Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Co Text Trial';
+  src: url('/fonts/Co Text Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --nav-h: 7.125rem; /* 114px */
+    --controls-bottom: clamp(1rem, 18.61dvh, 12.5625rem);
+  }
+}
+
+/* ===== Design Tokens ===== */
+@theme {
+  --radius-small: 0.5rem; /* 8px */
+  --radius-normal: 1rem; /* 16px */
+
+  --color-*: initial;
+
+  --color-nav-bg: #E2E2E2;
+
+  /* Primary */
+  --color-saib-yellow: #FFD400;
+
+  /* Secondary */
+  --color-saib-cool-gray: #474B55;
+  --color-saib-warm-gray: #CBC2BA;
+  --color-saib-warm-gray-20: #EAE7E3;
+  --color-saib-yellow-20: #FFE566;
+  --color-saib-text-gray: #404041;
+
+  /* Gray */
+  --color-white: #FFFFFF;
+  --color-gray-100: #E0E2E3;
+  --color-gray-200: #9A9EA0;
+  --color-gray-300: #6C7075;
+  --color-gray-400: #404041;
+  --color-black: #000000;
+  --color-ser: #414042;
+
+  --font-sans: 'Co Text Trial', system-ui, sans-serif;
+
+
+
+/* قبل :p-1 =0.25rem=4px
+p-4=1rem=16px */
+
+
+/* 
+اسا :p-1=1px*/
+  --spacing: 0.0625rem; 
+
+
+
+
+
+  /* مfont size */
+
+  --text-*: initial;
+
+   --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 1rem;        /* 16px */
+  --text-md: 1.125rem;    /* 18px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.5rem;      /* 24px */
+  --text-2xl: 2rem;       /* 32px */
+  --text-3xl: 2.5rem;     /* 40px */
+  --text-4xl: 3rem;       /* 48px */
+  --text-5xl: 3.5rem;     /* 56px */
+  --text-6xl: 4rem;       /* 64px */
+  --text-7xl: 7.5rem;   /*120px*/
+  --text-8xl: 8rem;   /*128px*/
+
+
+
+
+  
+
+
+
+  /* horisontal scroll */
+--animate-marquee: marquee 23.33s linear infinite;
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+}
+
+
+@utility lh-110 {
+  line-height: 110.00000000000001%;
+}
+@utility lh-120 {
+  line-height: 120%;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    @apply text-saib-cool-gray bg-white font-sans;
+  }
+}
+
+
+
+/* هذا كود الانيميشن اللي ل اول قسم الهيرو تبع المثلث  */
+@theme {
+  --animate-figma-rise: figma-rise 5s linear infinite;
+
+  @keyframes figma-rise {
+   0% {
+      opacity: 0;
+      transform: translate3d(0, 42rem, 0);
+    }
+    10% {
+      opacity: 1;
+      transform: translate3d(0, 34rem, 0);
+    }
+    90% {
+      opacity: 1;
+      transform: translate3d(0, -42rem, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -55rem, 0);
+    }
+  }
+}
