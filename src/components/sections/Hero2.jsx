@@ -23,7 +23,7 @@ export default function Hero2() {
           />
         </div>
 
-<div className="absolute top-[clamp(14rem,25.5729vw,30.6875rem)] start-[clamp(1.5rem,12.2917vw,14.75rem)] flex flex-col items-start gap-24 ">
+<div className="absolute top-[clamp(14rem,25.5729vw,30.6875rem)] max-w-891 text-center start-[clamp(1.5rem,12.2917vw,14.75rem)] flex flex-col items-start gap-24 ">
   <Heading
     as="h1"
     className="m-0 text-[clamp(2.5rem,6.25vw,7.5rem)] lh-110 text-white "

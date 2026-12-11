@@ -23,7 +23,7 @@ export default function About() {
   return (
     <div className="relative isolate overflow-x-clip pt-70 xl:pt-135">
     <section className="relative">
-        <div className="relative mb-[clamp(48px,7.0313vw,135px)] mt-20 lg:mt-40 flex flex-col items-center justify-center gap-[clamp(12px,1.25vw,24px)] ps-[clamp(16px,7.0833vw,136px)] pe-[clamp(16px,7.3438vw,141px)] min-[755px]:flex-row">
+        <div className="relative mb-[clamp(48px,7.0313vw,135px)] mt-20 xl:mt-40 flex flex-col items-center justify-center gap-[clamp(12px,1.25vw,24px)] ps-[clamp(16px,7.0833vw,136px)] pe-[clamp(16px,7.3438vw,141px)] min-[755px]:flex-row">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id
             return (
