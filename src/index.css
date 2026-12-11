@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* ===== الخط ===== */
 @font-face {
   font-family: 'Co Text Trial';
   src: url('/fonts/Co Text Regular.otf') format('opentype');
@@ -27,10 +26,12 @@
 
 @layer base {
   :root {
-    --nav-h: 7.125rem; /* 114px */
+    --nav-h: clamp(4.5rem, 5.9375vw, 7.125rem);
     --controls-bottom: clamp(1rem, 18.61dvh, 12.5625rem);
   }
 }
+
+
 
 /* ===== Design Tokens ===== */
 @theme {
@@ -121,11 +122,17 @@ p-4=1rem=16px */
   html {
     scrollbar-gutter: stable;
     overflow-x: clip;
+    scroll-behavior: smooth;
+
+
   }
 
   body {
+    scroll-behavior: smooth;
+
     overflow-x: clip;
     @apply text-saib-cool-gray bg-white font-sans;
+
   }
 }
 

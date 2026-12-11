@@ -23,7 +23,7 @@ export default function About() {
   return (
     <div className="relative isolate overflow-x-clip pt-70 xl:pt-135">
     <section className="relative">
-        <div className="relative mb-[clamp(48px,7.0313vw,135px)] mt-40 flex flex-col items-center justify-center gap-[clamp(12px,1.25vw,24px)] ps-[clamp(16px,7.0833vw,136px)] pe-[clamp(16px,7.3438vw,141px)] min-[755px]:flex-row">
+        <div className="relative mb-[clamp(48px,7.0313vw,135px)] mt-20 lg:mt-40 flex flex-col items-center justify-center gap-[clamp(12px,1.25vw,24px)] ps-[clamp(16px,7.0833vw,136px)] pe-[clamp(16px,7.3438vw,141px)] min-[755px]:flex-row">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id
             return (
@@ -125,7 +125,7 @@ export default function About() {
 
 
 
-<div className="mt-112">
+<div className="mt-40 xl:mt-112">
   <div className="ps-[clamp(16px,7.0833vw,136px)] pe-[clamp(16px,7.3438vw,141px)]">
     <Heading
       as="h2"
@@ -135,7 +135,7 @@ export default function About() {
     </Heading>
  
 
-<ul className="mt-72 flex w-full flex-col items-center gap-24 py-12 min-[1100px]:flex-row min-[1100px]:flex-nowrap min-[1100px]:justify-between min-[1100px]:gap-[clamp(12px,2vw,48px)] min-[1100px]:px-28">
+<ul className="mt-40 xl:mt-72 flex w-full flex-col items-center gap-24 py-12 min-[1100px]:flex-row min-[1100px]:flex-nowrap min-[1100px]:justify-between min-[1100px]:gap-[clamp(12px,2vw,48px)] min-[1100px]:px-28">
   {certs.map((cert) => (
     <CertCard key={cert.id} p={cert.p}>
       {cert.text}
@@ -150,23 +150,30 @@ export default function About() {
 
 
 
-  <div className=" mt-70 xl:mt-112 max-h-397  pt-53.5 mb-186">
+  <div className=" mt-40 xl:mt-112  pt-53.5 mb-50 xl:mb-186">
 
           <div className="ps-[clamp(16px,7.0833vw,136px)] pe-[clamp(16px,7.3438vw,141px)] ">
             <Heading as="h2" className="text-[clamp(20px,2.083vw,40px)] text-saib-cool-gray lh-120">
              Financial Highlights
             </Heading>
 
-<div className="mt-72 grid w-full max-w-1628 grid-cols-1 gap-24 min-[640px]:grid-cols-2 min-[900px]:grid-cols-3 min-[900px]:gap-x-64 min-[900px]:gap-y-40 min-[1920px]:max-w-none min-[1920px]:gap-x-[calc(64px+(100vw-1920px)*0.05)] min-[1920px]:gap-y-[calc(40px+(100vw-1920px)*0.03)]">        {financialHighlights.map((item, index) => {
-          const isNotLastInThreeColRow = (index + 1) % 3 !== 0
-          return (
+<div className="mt-40 xl:mt-72 grid w-full max-w-1628 grid-cols-1 gap-24 min-[640px]:grid-cols-2 min-[900px]:grid-cols-3 min-[900px]:gap-x-64 min-[900px]:gap-y-40 min-[1920px]:max-w-none min-[1920px]:gap-x-[calc(64px+(100vw-1920px)*0.05)] min-[1920px]:gap-y-[calc(40px+(100vw-1920px)*0.03)]"> 
+         {financialHighlights.map((item, index) => {
+         
+  const isThreeColumns = index % 3 !== 2
+  const isTwoColumns = index % 2 !== 1
+  const isLastItem = index === financialHighlights.length - 1   
+         return (
             <FinanCard
               key={item.id}
               title={item.title}
               value={item.value}
               subtitle={item.subtitle}
               hasCurrencyIcon={item.hasCurrencyIcon}
-              showRightBorder={isNotLastInThreeColRow}
+              // showRightBorder={isNotLastInThreeColRow}
+   
+      showRightBorder={isThreeColumns}
+      showBottomBorder={!isLastItem}
             />
           )
         })}

@@ -1,6 +1,3 @@
-// src/data/awards.js
-// نصوص الجوائز لقسم "Awards and Recognition".
-// أضف جائزة جديدة بإضافة عنصر للمصفوفة، وما بتحتاج تعدّل أي كومبوننت.
 
 export const awards = [
   {
@@ -20,7 +17,6 @@ export const awards = [
     text: 'Ranked fourth among the top 10 most influential banking and finance brands in Saudi Arabia by IPSOS.',
   },
 
-  // TODO: النصوص الثلاثة الجاية قرأتها من لقطة صغيرة، قارنها حرفياً بالتصميم
   {
     id: 'straight-through-processing',
     text: 'Straight Through Processing excellence award, achieving over 99% STP in commercial payments.',

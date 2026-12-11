@@ -5,13 +5,22 @@ const FinanCard = ({
   value,
   subtitle,
   hasCurrencyIcon = false,
-  showRightBorder = false,
+  showRightBorder =false,
+  showBottomBorder=false,
 }) => {
   return (
-    <article
-      className={`p-8  flex flex-col justify-between gap-16  ${
-        showRightBorder ? 'min-[900px]:border-e min-[900px]:border-saib-warm-gray' : ''
-      }`}
+    // <article
+    //   className={`p-8  flex flex-col justify-between gap-16  ${
+    //     showRightBorder ? 'min-[900px]:border-e min-[900px]:border-saib-warm-gray' : ''
+    //   }`}
+    // >
+        <div
+      className={`p-8 gap-16 flex flex-col justify-between
+        ${showRightBorder ? 'min-[900px]:border-e' : ''}
+${showBottomBorder ? 'border-b min-[900px]:border-b-0' : ''}
+        border-saib-warm-gray
+        pb-24
+      `}
     >
       <h3 className="text-[clamp(14px,1.25vw,24px)] font-bold text-ser lh-120">
         {title}
@@ -33,7 +42,7 @@ const FinanCard = ({
           {subtitle}
         </p>
       )}
-    </article>
+    </div>
   )
 }
 
