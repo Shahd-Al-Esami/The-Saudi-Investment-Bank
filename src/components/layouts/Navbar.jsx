@@ -32,7 +32,7 @@ useEffect(() => {
           lang="ar"
           className="flex shrink-0 items-center gap-4 text-sm font-light text-black sm:text-lg"
         >
-          <span className="whitespace-nowrap">العربية</span>
+          <span className="whitespace-nowrap lh-120 text-lg font-light">العربية</span>
           <img
             src="/icones/transulate.svg"
             alt=""
@@ -56,18 +56,18 @@ useEffect(() => {
           aria-controls="site-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen(!open)}
-          className="flex shrink-0 cursor-pointer items-center justify-end gap-6 font-light text-saib-cool-gray focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saib-cool-gray"
+          className="flex shrink-0 cursor-pointer text-lg items-center justify-end gap-6 font-light text-saib-cool-gray focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saib-cool-gray"
         >
           {open ? (
             <img src="/icones/close.svg" alt="" className="size-24" />
           ) : (
-            <span className="flex items-center gap-6 sm:gap-8">
+            <span className=" flex justify-center  p-3">
               <img
                 src="/icones/table_menu.svg"
                 alt=""
-                className="size-24 -rotate-180 object-contain sm:size-35"
+                className="size-35!  object-contain sm:size-35"
               />
-              <span className="inline-flex h-24 items-center justify-center whitespace-nowrap text-center text-sm font-light lh-120 text-saib-cool-gray sm:w-55 sm:text-lg">
+              <span className=" inline-flex h-24 items-center justify-center py-5.5 whitespace-nowrap text-center text-sm font-light lh-120 text-saib-cool-gray sm:w-55 sm:text-lg">
                 Menu
               </span>
             </span>
